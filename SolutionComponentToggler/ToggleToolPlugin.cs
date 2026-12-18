@@ -1,4 +1,8 @@
-﻿using System.ComponentModel.Composition;
+﻿
+using System;
+using System.ComponentModel.Composition;
+using System.IO;
+using System.Reflection;
 using XrmToolBox.Extensibility;
 using XrmToolBox.Extensibility.Interfaces;
 
@@ -14,6 +18,31 @@ namespace SolutionComponentToggler
      ExportMetadata("SecondaryFontColor", "Gray")]
     public class ToggleToolPlugin : PluginBase
     {
+        static ToggleToolPlugin()
+        {
+            AppDomain.CurrentDomain.AssemblyResolve += ResolvePluginAssembly;
+        }
+
+        private static Assembly ResolvePluginAssembly(
+            object sender,
+            ResolveEventArgs args)
+        {
+            string assemblyName = new AssemblyName(args.Name).Name + ".dll";
+
+            string pluginFolder = Path.Combine(
+                Path.GetDirectoryName(typeof(ToggleToolPlugin).Assembly.Location),
+                "SolutionComponentToggler");
+
+            string assemblyPath = Path.Combine(pluginFolder, assemblyName);
+
+            if (File.Exists(assemblyPath))
+            {
+                return Assembly.LoadFrom(assemblyPath);
+            }
+
+            return null;
+        }
+
         public override IXrmToolBoxPluginControl GetControl()
         {
             return new ToggleToolControl();

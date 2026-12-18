@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package>
+  <metadata>
+    <id>SolutionComponentToggler</id>
+    <version>1.2026.12.1</version>
+    <title>Solution Component Toggler</title>
+    <authors>Extendrum Infotech</authors>
+    <owners>Extendrum Infotech</owners>
+    <projectUrl>https://github.com/ravisinh0037-eng/SolutionComponentToggler</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/ravisinh0037-eng/SolutionComponentToggler/main/icon.png</iconUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Enable or disable cloud flows, classic workflows and plugin steps by solution in XrmToolBox.</description>
+    <summary>Manage solution component statuses in Dynamics 365.</summary>
+    <releaseNotes>Initial public release of Solution Component Toggler.</releaseNotes>
+    <copyright>Copyright © 2026 Extendrum Infotech</copyright>
+    <tags>XrmToolBox Dynamics365 Dataverse PowerPlatform Solution Components</tags>
+    <dependencies>
+      <dependency id="XrmToolBox" version="1.2026.9.78" />
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <metadata>
+    <id>SolutionComponentToggler</id>
+    <version>1.2026.12.1</version>
+    <title>Solution Component Toggler</title>
+    <authors>Extendrum Infotech</authors>
+    <owners>Extendrum Infotech</owners>
+    <projectUrl>https://github.com/ravisinh0037-eng/SolutionComponentToggler</projectUrl>
+    <icon>icon.png</icon>
+    <readme>README.md</readme>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Enable or disable cloud flows, classic workflows and plugin steps by solution in XrmToolBox.</description>
+    <summary>Manage solution component statuses in Dynamics 365.</summary>
+    <releaseNotes>Initial public release.</releaseNotes>
+    <copyright>Copyright 2026 Extendrum Infotech</copyright>
+    <tags>XrmToolBox Dynamics365 Dataverse PowerPlatform</tags>
+    <dependencies>
+      <group targetFramework=".NETFramework4.8">
+        <dependency id="XrmToolBox" version="1.2026.9.78" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin\Release\SolutionComponentToggler.dll" target="lib\net48\Plugins" />
+    <file src="bin\Release\*.dll" target="lib\net48\Plugins\SolutionComponentToggler" exclude="bin\Release\SolutionComponentToggler.dll;bin\Release\XrmToolBox*.dll;bin\Release\Microsoft.Xrm*.dll;bin\Release\Microsoft.Crm*.dll;bin\Release\McTools.Xrm.Connection*.dll;bin\Release\WeifenLuo*.dll" />
+    <file src="..\icon.png" target="icon.png" />
+    <file src="..\README.md" target="README.md" />
+  </files>
+</package>
