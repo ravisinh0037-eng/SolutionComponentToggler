@@ -34,6 +34,15 @@ jobs:
       - name: Create NuGet package
         run: nuget pack SolutionComponentToggler/SolutionComponentToggler.nuspec -OutputDirectory artifacts
 
+      - name: Verify NuGet package
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem "artifacts\*.nupkg" | Select-Object -First 1
+          if (-not $package) {
+            throw "NuGet package not found in artifacts folder."
+          }
+          Write-Host "Package found: $($package.FullName)"
+
       - name: NuGet Trusted Publishing Login
         uses: NuGet/login@v1
         id: login
@@ -41,4 +50,10 @@ jobs:
           user: ravisinh-parmar37
 
       - name: Publish package to NuGet.org
-        run: dotnet nuget push artifacts/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+        shell: pwsh
+        run: |
+          $package = Get-ChildItem "artifacts\*.nupkg" | Select-Object -First 1
+          if (-not $package) {
+            throw "NuGet package not found in artifacts folder."
+          }
+          dotnet nuget push $package.FullName --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
