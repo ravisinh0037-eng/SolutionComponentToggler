@@ -1,0 +1,44 @@
+
+name: Publish Solution Component Toggler
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore SolutionComponentToggler.sln
+
+      - name: Build Release
+        run: msbuild SolutionComponentToggler.sln /p:Configuration=Release "/p:Platform=Any CPU" /p:PostBuildEvent=
+
+      - name: Create NuGet package
+        run: nuget pack SolutionComponentToggler/SolutionComponentToggler.nuspec -OutputDirectory artifacts
+
+      - name: NuGet Trusted Publishing Login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ravisinh-parmar37
+
+      - name: Publish package to NuGet.org
+        run: dotnet nuget push artifacts/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
