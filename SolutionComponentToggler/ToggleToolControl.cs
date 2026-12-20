@@ -9,7 +9,6 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using XrmToolBox.Extensibility;
-using XrmToolBox.Extensibility.Interfaces;
 // 'Label' exists in both System.Windows.Forms and Microsoft.Xrm.Sdk: use the WinForms one
 using Label = System.Windows.Forms.Label;
 
@@ -27,10 +26,8 @@ namespace SolutionComponentToggler
     ///
     /// Buttons marked "STEP n" are placeholders - replace the body with the real logic in that step.
     /// </summary>
-    public partial class ToggleToolControl : PluginControlBase, IGitHubPlugin
+    public partial class ToggleToolControl : PluginControlBase
     {
-        public string RepositoryName => "SolutionComponentToggler";
-        public string UserName => "ravisinh0037-eng";
         // ---------- toolbar ----------
         private ToolStrip toolStrip;
         private ToolStripButton tsbTest, tsbLoadSolutions, tsbLoadComponents, tsbExport,

@@ -13,7 +13,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>Enable or disable cloud flows, classic workflows and plugin steps by solution in XrmToolBox.</description>
     <summary>Manage solution component statuses in Dynamics 365.</summary>
-    <releaseNotes>Initial public release.</releaseNotes>
+    <releaseNotes>Documentation update (new README). Same functionality as 1.2026.12.2.</releaseNotes>
     <copyright>Copyright 2026 Extendrum Infotech</copyright>
     <tags>XrmToolBox Dynamics365 Dataverse PowerPlatform</tags>
     <dependencies>
